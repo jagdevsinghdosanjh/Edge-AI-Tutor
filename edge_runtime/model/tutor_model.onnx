@@ -3,45 +3,41 @@ from onnx import helper, TensorProto
 
 
 def build_tutor_model(output_path: str):
-    # Define model inputs
+    # Numeric inputs instead of STRING
     input_context = helper.make_tensor_value_info(
         "context",
-        TensorProto.STRING,
-        [None]
+        TensorProto.FLOAT,
+        [None, 1]
     )
 
     input_question = helper.make_tensor_value_info(
         "question",
-        TensorProto.STRING,
-        [None]
+        TensorProto.FLOAT,
+        [None, 1]
     )
 
-    # Define model output
+    # Numeric output
     output_answer = helper.make_tensor_value_info(
         "output",
-        TensorProto.STRING,
-        [None]
+        TensorProto.FLOAT,
+        [None, 1]
     )
 
-    # Minimal node: Identity passes "question" directly to "output"
+    # Identity node (works with FLOAT)
     node = helper.make_node(
         "Identity",
         inputs=["question"],
         outputs=["output"]
     )
 
-    # Build graph
     graph = helper.make_graph(
-        nodes=[node],
-        name="TutorModel",
-        inputs=[input_context, input_question],
-        outputs=[output_answer]
+        [node],
+        "TutorModel",
+        [input_context, input_question],
+        [output_answer]
     )
 
-    # Build model
     model = helper.make_model(graph)
-
-    # Save ONNX file
     onnx.save(model, output_path)
     print(f"Saved ONNX model to: {output_path}")
 
