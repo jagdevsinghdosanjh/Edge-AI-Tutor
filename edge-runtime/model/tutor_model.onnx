@@ -1,0 +1,23 @@
+import onnx
+from onnx import helper, TensorProto
+
+# Minimal ONNX model with two string inputs and one string output
+input_context = helper.make_tensor_value_info("context", TensorProto.STRING, [None])
+input_question = helper.make_tensor_value_info("question", TensorProto.STRING, [None])
+output_answer = helper.make_tensor_value_info("output", TensorProto.STRING, [None])
+
+node = helper.make_node(
+    "Identity",
+    inputs=["question"],
+    outputs=["output"]
+)
+
+graph = helper.make_graph(
+    [node],
+    "TutorModel",
+    [input_context, input_question],
+    [output_answer]
+)
+
+model = helper.make_model(graph)
+onnx.save(model, "model/tutor_model.onnx")
