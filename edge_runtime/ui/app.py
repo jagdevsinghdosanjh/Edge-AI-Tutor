@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from inference.semantic_search import SemanticSearch
-from inference.context_retriever import ContextRetriever
-from inference.answer_generator import AnswerGenerator
+from edge_runtime.inference.semantic_search import SemanticSearch
+from edge_runtime.inference.context_retriever import ContextRetriever
+from edge_runtime.inference.answer_generator import AnswerGenerator
 
 app = FastAPI()
 
