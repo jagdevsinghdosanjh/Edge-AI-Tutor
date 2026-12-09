@@ -6,8 +6,8 @@ class AnswerGenerator:
 
     def generate(self, context, question):
         inputs = {
-            “context”: context.encode(“utf-8”),
-            “question”: question.encode(“utf-8”)
+            "context": context.encode("utf-8"),
+            "question": question.encode("utf-8")
         }
         output = self.session.run(None, inputs)
-        return output[0].decode(“utf-8”)
+        return output[0].decode("utf-8")

@@ -7,9 +7,9 @@ from edge_runtime.inference.answer_generator import AnswerGenerator
 
 app = FastAPI()
 
-search_engine = SemanticSearch("model/embeddings.npy", "model/chunks.json")
+search_engine = SemanticSearch("edge_runtime/model/embeddings.npy", "edge_runtime/model/chunks.json")
 context_builder = ContextRetriever()
-answer_gen = AnswerGenerator("model/tutor_model.onnx")
+answer_gen = AnswerGenerator("edge_runtime/model/tutor_model.onnx")
 
 
 class Query(BaseModel):
