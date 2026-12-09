@@ -3,5 +3,4 @@ uvicorn
 numpy
 scikit-learn
 onnxruntime
-sqlite3-binary
 python-multipart

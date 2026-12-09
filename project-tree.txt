@@ -1,0 +1,75 @@
+Folder PATH listing for volume Windows
+Volume serial number is 3AFB-8EC9
+C:.
+|   cls
+|   project-tree.txt
+|   README.md
+|   tree
+|   
++---.github
+|   \---modernize
+|       \---.runtime
+|           \---agent-hooks
+|                   .gitignore
+|                   guardModernizeDelegation.mjs
+|                   sendTelemetry.ps1
+|                   sendTelemetry.sh
+|                   telemetrySender.path
+|                   
++---deployment
+|       installer.sh
+|       requirements.txt
+|       run.sh
+|       
++---edge-runtime
+|   +---inference
+|   |       answer_generator.py
+|   |       context_retriever.py
+|   |       semantic_search.py
+|   |       
+|   +---model
+|   |       chunks.json
+|   |       embeddings.npy
+|   |       generate_embeddings.py
+|   |       tutor_model.onnx
+|   |       
+|   +---storage
+|   |       local_db.py
+|   |       tutor.db
+|   |       
+|   +---sync
+|   |       cloud_sync.py
+|   |       
+|   \---ui
+|       |   app.py
+|       |   
+|       \---templates
+|               index.html
+|               
+\---spark-pipeline
+    +---embeddings
+    |       embed_generator.scala
+    |       vector_store_builder.scala
+    |       
+    +---export
+    |       onnx_export.scala
+    |       
+    +---ingestion
+    |       pdf_loader.scala
+    |       text_extractor.scala
+    |       web_scraper.scala
+    |       
+    +---preprocessing
+    |       chunker.scala
+    |       cleaner.scala
+    |       tokenizer.scala
+    |       
+    +---training
+    |       metadata_export.scala
+    |       onnx_export.scala
+    |       qa_model.scala
+    |       summarizer.scala
+    |       
+    \---utils
+            common.scala
+            
